@@ -10,6 +10,13 @@
 - Stripe (optional, for payments)
 - motion (Framer Motion v12) for animations
 - @tanstack/react-query for server state
+- Vitest + Testing Library for testing
+- Sentry for error tracking (optional)
+- Resend for email (optional)
+- Upstash for rate limiting (optional)
+- @react-pdf/renderer for PDF generation
+- @aws-sdk for S3-compatible file uploads
+- @ducanh2912/next-pwa for PWA support
 
 ## Project Structure
 
@@ -17,7 +24,8 @@
 - `src/app/(auth)/` — Auth pages (login, signup, callback) — optional, enable via NEXT_PUBLIC_ENABLE_AUTH
 - `src/app/(app)/` — Authenticated app area (dashboard, settings) — optional
 - `src/components/` — UI, marketing, layout, shared, and form components
-- `src/lib/` — Supabase clients, Stripe helpers, SEO metadata, utilities
+- `src/lib/` — Supabase clients, Stripe helpers, SEO metadata, email, rate limiting, uploads, audit, PDF, utilities
+- `src/__tests__/` — Test files (Vitest + Testing Library)
 - `src/providers/` — React context providers (theme, query, toast)
 - `src/hooks/` — Custom React hooks
 - `src/types/` — Shared TypeScript types
@@ -30,6 +38,14 @@
 - Forms: react-hook-form + Zod validation
 - Styling: Tailwind CSS with CSS variables for theming (light/dark)
 - Toasts: use `sonner` via the toast provider
+- Testing: Vitest + Testing Library — run `npm test` or `npm run test:watch`
+- Rate limiting: use `withRateLimit` wrapper from `lib/rate-limit.ts` on API routes
+- Email: use helpers in `lib/email/templates.ts` (Resend)
+- File uploads: presigned URL pattern via `lib/upload/presigned.ts`
+- PDF generation: templates in `lib/pdf/templates/`, generate via `lib/pdf/generate.ts`
+- Audit logging: use `logAuditEvent` from `lib/audit/logger.ts`
+- Cron jobs: add Vercel cron routes in `app/api/cron/`, configure in `vercel.json`
+- Error tracking: Sentry auto-initializes via config files at project root
 
 ## Rules
 
